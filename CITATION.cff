@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "xtgls2: General GLS estimators for large-N, fixed-T panel data (Python)"
+version: 3.0.0
+authors:
+  - family-names: "Hoang-Ba"
+    given-names: "Manh"
+repository-code: "https://github.com/ManhHB94/xtgls2-python"
+license: MIT

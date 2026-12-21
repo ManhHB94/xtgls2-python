@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xtgls2"
+dynamic = ["version"]
+description = "General GLS estimators (pooled, random-effects, fixed-effects, first-difference) for large-N, fixed-T panel data: a Python port of the Stata command xtgls2"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Manh Hoang-Ba", email = "hbmanh9492@gmail.com" }]
+keywords = ["panel data", "econometrics", "GLS", "unbalanced panel", "AR(1)", "fixed effects", "random effects", "first difference", "Stata"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = ["numpy>=1.21", "pandas>=1.3", "scipy>=1.7"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/ManhHB94/xtgls2-python"
+Source = "https://github.com/ManhHB94/xtgls2-python"
+Issues = "https://github.com/ManhHB94/xtgls2-python/issues"
+"Stata command" = "https://github.com/ManhHB94/xtgls2"
+
+[tool.setuptools.dynamic]
+version = { attr = "xtgls2.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+xtgls2 = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
