@@ -58,7 +58,7 @@ with open(file_path, "wb") as f:
     f.write(response.content)
 
 # Read the Stata dataset
-data = pd.read_stata(file_path)  # Arellano-Bond data
+df = pd.read_stata(file_path)  # Arellano-Bond data
 #df = pd.read_stata("https://www.stata-press.com/data/r18/abdata.dta")      # Arellano-Bond data
 
 # Stata:  xtgls2 n k w ys, fegls robust
