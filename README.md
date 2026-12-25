@@ -44,8 +44,22 @@ Requires Python ≥ 3.9, NumPy, pandas and SciPy.
 ```python
 import pandas as pd
 import xtgls2
+import requests
+import pandas as pd
 
-df = pd.read_stata("https://www.stata-press.com/data/r18/abdata.dta")      # Arellano-Bond data
+url = "https://www.stata-press.com/data/r19/abdata.dta"
+file_path = "abdata.dta"
+
+# Download the Stata dataset
+response = requests.get(url, timeout=60)
+response.raise_for_status()
+
+with open(file_path, "wb") as f:
+    f.write(response.content)
+
+# Read the Stata dataset
+data = pd.read_stata(file_path)  # Arellano-Bond data
+#df = pd.read_stata("https://www.stata-press.com/data/r18/abdata.dta")      # Arellano-Bond data
 
 # Stata:  xtgls2 n k w ys, fegls robust
 res = xtgls2.xtgls2("n k w ys", data=df, ivar="id", tvar="year", model="fegls", robust=True)
